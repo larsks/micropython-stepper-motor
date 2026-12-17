@@ -83,7 +83,7 @@ class Motor:
             self.step(dir)
 
     def step_until_angle(self, angle: int, dir: int | None = None):
-        if angle < 0 or angle > 360:
+        if angle < 0 or angle >= 360:
             raise ValueError(angle)
 
         target = int(angle / 360 * self.maxpos)
@@ -94,10 +94,10 @@ class FullStepMotor(Motor):
     stepms: int = 5
     maxpos: int = 2048
     states: list[list[int]] = [
-        [1, 1, 0, 0],
-        [0, 1, 1, 0],
-        [0, 0, 1, 1],
-        [1, 0, 0, 1],
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
     ]
 
 
